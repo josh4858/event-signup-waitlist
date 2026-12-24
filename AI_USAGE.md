@@ -7,15 +7,15 @@ Below is what AI did and didn't do in this build.
 ## Tools
 
 - Claude Code (the AI coding tool I ran in the terminal), used for the front end, for the controller and page feature tests, and to help update the documentation (README.md, DESIGN.md and this file, AI_USAGE.md).
-- Claude in a chat window, before the build: I used it to plan the steps, draft the prompts above and a first draft of the design notes. I then redrew the diagram and rewrote the design in my own words.
+- Claude in a chat window, before the build: I used it to plan the steps, draft the prompts above and a first draft of the design notes. I then drew the ER diagram myself by hand in draw.io and rewrote the design in my own words.
 
 ## Workflow
 
-I did the design first: the ER diagram and DESIGN.md, before any code. Then I wrote the whole back end myself, by hand: migrations, models, the sign-up and cancel service and the API endpoints, plus the sign-up service tests (`tests/Feature/SignupServiceTest.php`). Claude Code wrote the other tests (`EventControllerTest.php`, `EventPageTest.php` and `SignupControllerTest.php`), and I read and checked them. Apart from those tests and the documentation, I used AI only for the front end, after the back end was finished and working. For the front end I used one prompt per step, read every change before committing, and made one commit per working step. At the end, README.md, DESIGN.md and this file (AI_USAGE.md) were updated with help from Claude Code, and I checked each change.
+I did the design first: the ER diagram (drawn by hand in draw.io, `docs/erd.png`) and DESIGN.md, before any code. Then I wrote the whole back end myself, by hand: migrations, models, the sign-up and cancel service and the API endpoints, plus the sign-up service tests (`tests/Feature/SignupServiceTest.php`). Claude Code wrote the other tests (`EventControllerTest.php`, `EventPageTest.php` and `SignupControllerTest.php`), and I read and checked them. Apart from those tests and the documentation, I used AI only for the front end, after the back end was finished and working. For the front end I used one prompt per step, read every change before committing, and made one commit per working step. At the end, README.md, DESIGN.md and this file (AI_USAGE.md) were updated with help from Claude Code, and I checked each change.
 
 ## Key prompts
 
-These are the three prompts I used for the front end. Each one is the prompt exactly as I typed it into Claude Code, and each was one commit. (Check each prompt against what you really typed, and change anything you altered.)
+These are the three prompts I used for the front end. Each one is the prompt exactly as I typed it into Claude Code, and each was one commit.
 
 ### Prompt 1: Inertia, React and TypeScript shell
 
@@ -31,12 +31,6 @@ Remove anything default I don't need: the welcome view, unused example code, and
 Keep it small. Make sure npm run build, the TypeScript check, the tests and composer run dev work. Explain what each new file is for in one sentence. Don't commit.
 ```
 
-What it gave me: (fill in)
-
-What I changed or checked: (fill in)
-
-What it got wrong: (fill in, or "nothing I noticed")
-
 Commit: "Add Inertia React TypeScript front end shell"
 
 ### Prompt 2: Events page
@@ -51,12 +45,6 @@ Build the events page for "/" in the React app (TypeScript, built-in fetch, no n
 Explain how the page loads and refreshes its data. Don't commit.
 ```
 
-What it gave me: (fill in)
-
-What I changed or checked: (fill in)
-
-What it got wrong: (fill in, or "nothing I noticed")
-
 Commit: "Add events page with create form"
 
 ### Prompt 3: Event page
@@ -70,12 +58,6 @@ Build the event page (the events/show Inertia page at "/events/{event}"; it gets
 - A link back to the events page using Inertia's Link component.
 Typed props and responses, no any. Explain how the page refreshes after a sign-up or cancel. Don't commit.
 ```
-
-What it gave me: (fill in)
-
-What I changed or checked: (fill in)
-
-What it got wrong: (fill in, or "nothing I noticed")
 
 Commit: "Add event page with sign-up and cancel"
 
@@ -102,12 +84,10 @@ Notes from the session:
 
 ## What I did myself
 
-- The design: the data model, the ER diagram, and the key decisions in DESIGN.md.
+- The design: the data model, the ER diagram (drawn by hand in draw.io, no AI), and the key decisions in DESIGN.md.
 - All of the back end, by hand: migrations, models, the sign-up and cancel service (including the row lock and the waitlist promotion), the API endpoints, and the sign-up service tests in `tests/Feature/SignupServiceTest.php`. The other feature tests were written with AI.
 - Reading and reviewing every change the AI made, to the front end and to its tests, before I committed it.
 - Running the app in a browser and trying the race case with two tabs.
-
-(Edit this list so it only says what is true when you finish.)
 
 ## Verification
 
@@ -121,4 +101,3 @@ How I checked the AI's output:
 Things the AI got wrong, and how I caught them:
 
 1. The first front-end commits (`274e383` and `330c476`) got the styling wrong. The pages had no layout, so the content ran edge to edge with no padding or maximum width, and the placeholder text was so light it looked as if it had already been typed in. I saw this when I looked at the pages and corrected it in a second commit, `f6864a6`. That commit added an app layout with a header and a centred, padded column, and dimmed the placeholders, alongside the New Year's Eve theme.
-2. (fill in as you go)
