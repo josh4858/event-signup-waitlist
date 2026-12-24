@@ -2,7 +2,7 @@
 
 A small app for event sign-ups. An organiser creates events with a fixed number of places. People sign up with a name and an email. When an event is full they join a waitlist, and when someone cancels, the first person on the waitlist gets their place. There is no login and no real email.
 
-Built with Laravel (JSON API), Postgres, and a React and TypeScript front end served with Inertia.
+Built with Laravel (JSON API), PostgreSQL, and a React and TypeScript front end served with Inertia.
 
 ## Entity relationship diagram
 
@@ -26,23 +26,20 @@ composer install
 npm install
 ```
 
-2. Create a Postgres user and an empty database for the app. In `psql` (on Linux, `sudo -u postgres psql`):
+2. Create a PostgreSQL user and database. In `psql` (on Linux, `sudo -u postgres psql`):
 
 ```sql
-CREATE USER event_signup WITH PASSWORD 'choose-a-password';
-CREATE DATABASE event_signup OWNER event_signup;
-CREATE DATABASE event_signup_test OWNER event_signup;
+CREATE USER event_signup_user WITH PASSWORD 'choose-a-password';
+CREATE DATABASE event_signup_waitlist OWNER event_signup_user;
 ```
 
-The second database is for the tests, which reset their database on every run.
-
-3. Copy the env file and fill in the database lines:
+3. Copy the env file and fill in the database settings:
 
 ```bash
 cp .env.example .env
 ```
 
-In `.env`, set `DB_CONNECTION=pgsql`, `DB_HOST=127.0.0.1`, `DB_PORT=5432`, `DB_DATABASE=event_signup`, `DB_USERNAME=event_signup` and `DB_PASSWORD` to the password you chose.
+In `.env`, set `DB_CONNECTION=pgsql`, `DB_HOST=127.0.0.1`, `DB_PORT=5432`, `DB_DATABASE=event_signup_waitlist`, `DB_USERNAME=event_signup_user`, and `DB_PASSWORD` to the password you chose.
 
 4. Generate the app key, create the tables and load a few sample events:
 
@@ -67,11 +64,11 @@ If you'd rather do a one-off build of the front end than run the dev server, use
 php artisan test
 ```
 
-The tests need the test database from step 2. If your test database has a different name or login, change it in `phpunit.xml` or in a `.env.testing` file. Don't point the tests at a database you care about, because they wipe it.
+Pest tests use an in-memory SQLite database configured in `phpunit.xml`; no separate test database needs to be created.
 
-## Why Postgres
+## Why PostgreSQL
 
-The duplicate-email rule is a partial unique index, which Postgres supports and MySQL doesn't.
+The duplicate-email rule uses a partial unique index, which PostgreSQL supports. Tests use in-memory SQLite independently of the PostgreSQL database used by the app.
 
 ## How to try it
 
