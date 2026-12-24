@@ -84,10 +84,88 @@ The duplicate-email rule uses a partial unique index, which PostgreSQL supports.
 
 ## How to try it
 
-1. On the home page, create an event with a small number of places, for example 2.
-2. Open the event and sign up three different people. The first two are confirmed and the third is on the waitlist.
+There are three ways to test the app: in the browser, through the API, and with the automated tests.
+
+### In the browser
+
+Start the app (see [Run it](#run-it)) and open http://localhost:8000.
+
+**The main flow**
+
+1. On the home page, create an event with 2 places and a date in the future.
+2. Open the event and sign up three people with different emails. The first two are confirmed and the third is on the waitlist.
 3. Cancel the first person. The waitlisted person moves up to confirmed.
-4. Try signing up with the same email twice. You get a clear message.
+
+**Other cases to check**
+
+| Try this | What should happen |
+| --- | --- |
+| Sign up with an email that is already on the event | "This email is already signed up" |
+| Sign up with the same email in different capitals, e.g. `ANNE@example.com` | Rejected as the same email |
+| Sign up with the same email on a different event | Allowed |
+| Cancel someone, then sign them up again | Allowed. If the event is full, they join the end of the waitlist |
+| Cancel someone on the waitlist | They are removed and nobody is promoted |
+| Cancel a confirmed person when several are waiting | Only the first person on the waitlist is promoted |
+| Create an event with an empty name, a past date or 0 places | An error for each invalid field, and no event is created |
+| Sign up with an empty name or an invalid email | An error for each invalid field, and no sign-up is created |
+| Open an event that doesn't exist, e.g. `/events/999999` | A 404 page |
+
+**Sample events**
+
+`php artisan migrate --seed` adds three events, so you can skip straight to a case:
+
+- **Empty event**: 5 places, nobody signed up.
+- **Nearly full meetup**: 4 of 5 places taken. The next sign-up is confirmed and the one after is waitlisted.
+- **Full with 2 waitlisted**: 3 of 3 places taken and 2 people waiting. Cancel a confirmed person to see a promotion.
+
+To start again with only the sample events, run `php artisan migrate:fresh --seed`. This deletes everything in the app's database.
+
+### Through the API
+
+With the app running, use `curl` or any API client. Send the `Accept: application/json` header.
+
+Create an event with one place, and note the `id` in the response:
+
+```bash
+curl -i -X POST http://localhost:8000/api/events \
+  -H "Accept: application/json" -H "Content-Type: application/json" \
+  -d '{"name": "API test", "starts_at": "2030-01-01T18:00:00Z", "capacity": 1}'
+```
+
+Sign someone up, replacing `1` in the URL with the event's `id`:
+
+```bash
+curl -i -X POST http://localhost:8000/api/events/1/signups \
+  -H "Accept: application/json" -H "Content-Type: application/json" \
+  -d '{"name": "Anne Smith", "email": "anne@example.com"}'
+```
+
+Run it again unchanged to get a 409, or with a different email to join the waitlist. See the confirmed list and waitlist:
+
+```bash
+curl -i http://localhost:8000/api/events/1 -H "Accept: application/json"
+```
+
+Cancel a sign-up, replacing `1` with the sign-up's `id`. Then view the event again to see the promotion:
+
+```bash
+curl -i -X POST http://localhost:8000/api/signups/1/cancel -H "Accept: application/json"
+```
+
+All the routes and error codes are listed under [API](#api).
+
+### With the automated tests
+
+`php artisan test` runs the whole suite. To run only part of it:
+
+```bash
+php artisan test --filter=SignupServiceTest      # sign-up, duplicate email and promotion rules
+php artisan test --filter=SignupControllerTest   # cancelling through the API
+php artisan test --filter=EventControllerTest    # creating and viewing events through the API
+php artisan test --filter=EventPageTest          # the event page loads, or returns 404
+```
+
+See [Run the tests](#run-the-tests) for the test database and the front-end type check.
 
 ## API
 
