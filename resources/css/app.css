@@ -98,25 +98,27 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
+    /* New Year's Eve 2026: midnight blue with gold */
+    color-scheme: dark;
+    --background: oklch(0.17 0.045 270);
+    --foreground: oklch(0.97 0.01 90);
+    --card: oklch(0.22 0.05 272 / 0.85);
+    --card-foreground: oklch(0.97 0.01 90);
+    --popover: oklch(0.22 0.05 272);
+    --popover-foreground: oklch(0.97 0.01 90);
+    --primary: oklch(0.83 0.14 85);
+    --primary-foreground: oklch(0.2 0.05 270);
+    --secondary: oklch(0.3 0.06 275);
+    --secondary-foreground: oklch(0.95 0.03 90);
+    --muted: oklch(0.27 0.05 272);
+    --muted-foreground: oklch(0.76 0.03 270);
+    --accent: oklch(0.3 0.06 275);
+    --accent-foreground: oklch(0.97 0.01 90);
+    --destructive: oklch(0.55 0.2 20);
+    --destructive-foreground: oklch(0.97 0.01 90);
+    --border: oklch(0.83 0.14 85 / 0.18);
+    --input: oklch(0.83 0.14 85 / 0.25);
+    --ring: oklch(0.83 0.14 85 / 0.6);
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
     --chart-3: oklch(0.769 0.188 70.08);
@@ -139,5 +141,75 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+/* New Year's Eve 2026 night sky */
+.nye-sky {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, oklch(0.38 0.12 285 / 0.7), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, oklch(0.4 0.14 340 / 0.35), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 0% 80%, oklch(0.45 0.1 230 / 0.3), transparent 70%),
+        var(--background);
+    background-attachment: fixed;
+}
+
+.nye-sky::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, oklch(1 0 0 / 0.9), transparent),
+        radial-gradient(1px 1px at 90px 120px, oklch(1 0 0 / 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 160px 60px, oklch(0.9 0.12 85), transparent),
+        radial-gradient(1px 1px at 220px 180px, oklch(1 0 0 / 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 280px 20px, oklch(1 0 0 / 0.9), transparent),
+        radial-gradient(1px 1px at 50px 220px, oklch(0.9 0.12 85 / 0.8), transparent),
+        radial-gradient(1px 1px at 130px 260px, oklch(1 0 0 / 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 250px 250px, oklch(1 0 0 / 0.8), transparent);
+    background-size: 300px 300px;
+    animation: nye-twinkle 4s ease-in-out infinite alternate;
+}
+
+.nye-gold-text {
+    background: linear-gradient(100deg, oklch(0.9 0.1 90), oklch(0.78 0.16 75), oklch(0.92 0.08 95));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nye-sparkle {
+    animation: nye-sparkle 2.4s ease-in-out infinite;
+}
+
+@keyframes nye-twinkle {
+    from {
+        opacity: 0.45;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes nye-sparkle {
+    0%,
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2) rotate(15deg);
+        opacity: 0.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nye-sky::before,
+    .nye-sparkle {
+        animation: none;
     }
 }

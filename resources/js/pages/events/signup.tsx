@@ -197,7 +197,7 @@ export default function Signup({ eventId }: SignupPageProps) {
             {backLink}
 
             <div className="flex flex-col gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <h1 className="nye-gold-text text-3xl font-semibold tracking-tight">
                     {event.name}
                 </h1>
                 <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">

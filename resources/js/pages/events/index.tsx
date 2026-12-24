@@ -84,7 +84,7 @@ export default function Index() {
         <>
             <Head title="Events" />
 
-            <h1 className="text-2xl font-semibold tracking-tight">Events</h1>
+            <h1 className="nye-gold-text text-3xl font-semibold tracking-tight">Events</h1>
 
             <Card>
                 <CardHeader>
@@ -121,6 +121,12 @@ export default function Index() {
                                     value={startsAt}
                                     onChange={(e) =>
                                         setStartsAt(e.target.value)
+                                    }
+                                    // the empty dd/mm/yyyy mask uses the text colour, so dim it like a placeholder
+                                    className={
+                                        startsAt === ''
+                                            ? 'text-muted-foreground/50'
+                                            : undefined
                                     }
                                 />
                             </div>
