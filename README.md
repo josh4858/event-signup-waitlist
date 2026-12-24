@@ -24,7 +24,7 @@ Built with Laravel (JSON API), PostgreSQL, and a React and TypeScript front end 
 1. Clone the repo and install the packages:
 
 ```bash
-git clone <repo-url> event-signup-waitlist
+git clone https://github.com/josh4858/event-signup-waitlist.git
 cd event-signup-waitlist
 composer install
 npm install
