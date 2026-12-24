@@ -3,7 +3,7 @@
 A small app for event sign-ups. An organiser creates events with a fixed number of places. People sign up with a name and an email. When an event is full they join a waitlist, and when someone cancels, the first person on the waitlist gets their place. There is no login and no real email.
 
 Built with Laravel (JSON API), PostgreSQL, and a React and TypeScript front end served with Inertia. The front end is styled with Tailwind CSS and shadcn/ui components, and uses Laravel Wayfinder for typed route URLs.
-
+Demo : https://youtu.be/8F1BGD58-jA
 ## Documentation
 
 - [Design](DESIGN.md): the data model, the main design decisions, how the app would grow, and known limits.
