@@ -1,13 +1,12 @@
-# Event sign-up with a waitlist
+# event-signup-waitlist
 
 A small app for event sign-ups. An organiser creates events with a fixed number of places. People sign up with a name and an email. When an event is full they join a waitlist, and when someone cancels, the first person on the waitlist gets their place. There is no login and no real email.
 
 Built with Laravel (JSON API), Postgres, and a React and TypeScript front end served with Inertia.
 
-More detail:
+## Entity relationship diagram
 
-- [DESIGN.md](DESIGN.md): data model, key decisions, and how it would grow.
-- [AI_USAGE.md](AI_USAGE.md): how I used AI in this build.
+See [docs/erd.png](docs/erd.png).
 
 ## What you need installed
 
@@ -21,8 +20,8 @@ More detail:
 1. Clone the repo and install the packages:
 
 ```bash
-git clone <repo-url> event-signup
-cd event-signup
+git clone <repo-url> event-signup-waitlist
+cd event-signup-waitlist
 composer install
 npm install
 ```
@@ -72,7 +71,7 @@ The tests need the test database from step 2. If your test database has a differ
 
 ## Why Postgres
 
-The duplicate-email rule is a partial unique index, which Postgres supports and MySQL doesn't. The reasoning is in the data model section of [DESIGN.md](DESIGN.md).
+The duplicate-email rule is a partial unique index, which Postgres supports and MySQL doesn't.
 
 ## How to try it
 
