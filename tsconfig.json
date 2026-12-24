@@ -12,7 +12,10 @@
         "verbatimModuleSyntax": true,
         "skipLibCheck": true,
         "noEmit": true,
-        "types": ["vite/client"]
+        "types": ["vite/client"],
+        "paths": {
+            "@/*": ["./resources/js/*"]
+        }
     },
     "include": ["resources/js/**/*.ts", "resources/js/**/*.tsx"]
 }
